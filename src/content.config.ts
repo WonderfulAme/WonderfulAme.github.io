@@ -26,6 +26,8 @@ const projects = defineCollection({
 		date: z.coerce.date(),
 		// Position in the list on the Projects page (1 goes first).
 		order: z.number(),
+		// Set to true to hide a project from the site without deleting it.
+		archived: z.boolean().default(false),
 	}),
 });
 

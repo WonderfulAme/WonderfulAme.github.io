@@ -9,9 +9,9 @@ export const projectSlug = (project: Project) => project.id.split('/').slice(1).
 
 export const projectUrl = (project: Project, lang: Lang) => `/${lang}/projects/${projectSlug(project)}/`;
 
-/** All projects in a language, in the order given by their `order` field. */
+/** All projects in a language (except archived ones), in the order given by their `order` field. */
 export async function getProjects(lang: Lang) {
-	const projects = await getCollection('projects', (p) => p.id.startsWith(`${lang}/`));
+	const projects = await getCollection('projects', (p) => p.id.startsWith(`${lang}/`) && !p.data.archived);
 	return projects.sort((a, b) => a.data.order - b.data.order);
 }
 
