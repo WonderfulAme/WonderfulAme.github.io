@@ -18,7 +18,6 @@ const { entries, lang } = Astro.props;
 					<a href={entry.href}>{entry.title}</a>
 					{entry.tag && <sup class="etiqueta">{entry.tag}</sup>}
 				</span>
-				<span class="puntos" aria-hidden="true" />
 				<time datetime={entry.date.toISOString().slice(0, 10)}>{formatDate(entry.date, lang, 'short')}</time>
 			</li>
 		))
@@ -33,12 +32,14 @@ const { entries, lang } = Astro.props;
 	}
 	li {
 		display: flex;
-		align-items: last baseline; /* puntos y fecha van en el último renglón del título */
+		align-items: last baseline; /* la fecha va en el último renglón del título */
 		gap: 0.6rem;
 		margin-bottom: 0.6rem;
 	}
 	.titulo {
-		flex: 0 1 auto;
+		flex: 1;
+		min-width: 0;
+		overflow-x: clip; /* corta los puntitos al llegar a la fecha */
 	}
 	a {
 		text-decoration: none;
@@ -53,12 +54,13 @@ const { entries, lang } = Astro.props;
 		color: var(--rojo);
 		white-space: nowrap;
 	}
-	/* la línea de puntitos entre el título y la fecha */
-	.puntos {
-		flex: 1 1 1.5rem;
-		min-width: 1.5rem;
+	/* los puntitos: empiezan donde termina el título, aunque ocupe varios renglones */
+	.titulo::after {
+		content: '';
+		display: inline-block;
+		width: 100%;
+		margin: 0 calc(-100% - 0.6rem) 0 0.6rem; /* no ocupa espacio, así nunca salta de renglón */
 		border-bottom: 2px dotted var(--linea);
-		transform: translateY(-0.3em);
 	}
 	time {
 		flex: none;
